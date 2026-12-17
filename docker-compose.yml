@@ -1,0 +1,32 @@
+version: "3"
+
+services:
+  application:
+    build: .
+    image: springboot-jdbc-batch31
+    ports:
+      - "8080:8080"
+    networks:
+      - springboot-db-net
+    depends_on:
+      - mysqldb
+    restart: always
+    environment:
+      spring_datasource_url: jdbc:mysql://mysqldb:3306/springdata
+      spring_datasource_username: root
+      spring_datasource_password: root
+  mysqldb:
+    image: mysql:5.7
+    networks:
+      - springboot-db-net
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=springdata
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+networks:
+  springboot-db-net:
+    driver: bridge
+volumes:
+  mysql-data:
